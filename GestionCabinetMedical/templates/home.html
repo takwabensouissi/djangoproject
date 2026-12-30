@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block Content %}
+<h1>Cabinet médical</h1>
+{% if user.is_authenticated %}
+  <p class="lead">Bonjour <strong>{{ user.username }}</strong>.</p>
+  {% if user.patient %}
+    <a class="btn btn-primary" href="{% url 'prendre_rdv' %}">Prendre rendez-vous</a>
+    <a class="btn btn-outline-primary" href="{% url 'mes_rdv' %}">Mes rendez-vous</a>
+  {% endif %}
+{% else %}
+  <p class="lead">Connectez-vous pour demander un rendez-vous.</p>
+  <a class="btn btn-primary" href="{% url 'login' %}">Se connecter</a>
+  <a class="btn btn-outline-primary" href="{% url 'register' %}">Créer un compte</a>
+{% endif %}
+{% endblock %}

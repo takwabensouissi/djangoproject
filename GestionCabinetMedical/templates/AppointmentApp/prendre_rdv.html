@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block Title %}Prendre rendez-vous{% endblock %}
+{% block Content %}
+<h1>Prendre rendez-vous</h1>
+<form method="get" class="row g-2 mb-4 col-lg-6">
+  <div class="col">{{ filter_form.specialty }}</div>
+  <div class="col-auto"><button type="submit" class="btn btn-outline-secondary">Filtrer les médecins</button></div>
+</form>
+<form method="post" class="col-lg-6">
+  {% csrf_token %}
+  {% include "form_fields.html" %}
+  <button type="submit" class="btn btn-primary">Demander le rendez-vous</button>
+</form>
+{% endblock %}

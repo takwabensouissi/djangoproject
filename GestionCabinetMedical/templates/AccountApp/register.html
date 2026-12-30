@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block Title %}Créer un compte patient{% endblock %}
+{% block Content %}
+<h1>Créer un compte patient</h1>
+<form method="post" class="col-lg-6">
+  {% csrf_token %}
+  {% include "form_fields.html" %}
+  <button type="submit" class="btn btn-primary">Créer le compte</button>
+</form>
+{% endblock %}

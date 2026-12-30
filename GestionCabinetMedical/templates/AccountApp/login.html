@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block Title %}Se connecter{% endblock %}
+{% block Content %}
+<h1>Se connecter</h1>
+<form method="post" class="col-lg-6">
+  {% csrf_token %}
+  {% include "form_fields.html" %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit" class="btn btn-primary">Se connecter</button>
+</form>
+{% endblock %}

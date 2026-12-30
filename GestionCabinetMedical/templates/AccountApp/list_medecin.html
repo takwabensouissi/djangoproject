@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block Title %}Médecins{% endblock %}
+{% block Content %}
+<h1>Nos médecins</h1>
+<table class="table table-striped">
+  <thead><tr><th>Médecin</th><th>Spécialités</th><th>Téléphone</th></tr></thead>
+  <tbody>
+  {% for doctor in doctors %}
+    <tr>
+      <td>{{ doctor }}</td>
+      <td>{% for s in doctor.specialties.all %}<span class="badge text-bg-info">{{ s.name }}</span> {% empty %}Aucune{% endfor %}</td>
+      <td>{{ doctor.phone }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="3">Aucun médecin pour le moment.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

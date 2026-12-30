@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block Title %}Détail du rendez-vous{% endblock %}
+{% block Content %}
+<h1>Détail du rendez-vous</h1>
+<dl class="row">
+  <dt class="col-sm-3">Médecin</dt><dd class="col-sm-9">{{ appointment.doctor }}</dd>
+  <dt class="col-sm-3">Date</dt><dd class="col-sm-9">{{ appointment.appointment_date|date:"d/m/Y H:i" }}</dd>
+  <dt class="col-sm-3">Durée</dt><dd class="col-sm-9">{{ appointment.duration_minutes }} minutes</dd>
+  <dt class="col-sm-3">Statut</dt><dd class="col-sm-9">{{ appointment.get_status_display }}</dd>
+  <dt class="col-sm-3">Motif</dt><dd class="col-sm-9">{{ appointment.reason|linebreaksbr }}</dd>
+  <dt class="col-sm-3">Ordonnance</dt>
+  <dd class="col-sm-9">{% if appointment.prescription %}<a href="{{ appointment.prescription.url }}">Télécharger le PDF</a>{% else %}Pas encore déposée{% endif %}</dd>
+</dl>
+<a class="btn btn-outline-primary" href="{% url 'mes_rdv' %}">Retour</a>
+{% endblock %}

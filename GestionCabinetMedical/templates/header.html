@@ -1,0 +1,30 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'home' %}">
+      <img src="{% static 'img/logo.svg' %}" alt="" width="28" height="28" class="me-1"> Cabinet médical
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'list_medecin' %}">Médecins</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'prendre_rdv' %}">Prendre rendez-vous</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'mes_rdv' %}">Mes rendez-vous</a></li>
+      </ul>
+      {% if user.is_authenticated %}
+        <span class="navbar-text text-white me-3">Bonjour {{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-light btn-sm">Se déconnecter</button>
+        </form>
+      {% else %}
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">Créer un compte</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Se connecter</a></li>
+        </ul>
+      {% endif %}
+    </div>
+  </div>
+</nav>

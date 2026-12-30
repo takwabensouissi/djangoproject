@@ -1,0 +1,305 @@
+{
+  "info": {
+    "name": "GestionCabinetMedical API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "username",
+      "value": "patient1"
+    },
+    {
+      "key": "password",
+      "value": "Cabinet-2026"
+    },
+    {
+      "key": "access",
+      "value": ""
+    },
+    {
+      "key": "refresh",
+      "value": ""
+    },
+    {
+      "key": "rdv_id",
+      "value": ""
+    },
+    {
+      "key": "doctor_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Question 24 - JWT",
+      "item": [
+        {
+          "name": "1. Obtenir access + refresh",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/token/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const d = pm.response.json();",
+                  "  pm.collectionVariables.set('access', d.access);",
+                  "  pm.collectionVariables.set('refresh', d.refresh);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Rafraîchir le jeton",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/token/refresh/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"{{refresh}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) pm.collectionVariables.set('access', pm.response.json().access);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Vérifier le jeton",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/token/verify/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{access}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Question 30 - API",
+      "item": [
+        {
+          "name": "Médecins",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/api/medecins/",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json().results;",
+                  "if (r.length) pm.collectionVariables.set('doctor_id', r[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Spécialités",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/api/specialites/",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Mes rendez-vous sans jeton (401 attendu)",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/api/rendezvous/",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Créer un rendez-vous",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/rendezvous/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctor\": {{doctor_id}},\n  \"appointment_date\": \"2027-06-15T10:00:00\",\n  \"reason\": \"Contrôle\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) pm.collectionVariables.set('rdv_id', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mes rendez-vous",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/api/rendezvous/",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Un rendez-vous",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/api/rendezvous/{{rdv_id}}/",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Modifier le rendez-vous",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/api/rendezvous/{{rdv_id}}/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctor\": {{doctor_id}},\n  \"appointment_date\": \"2027-06-16T11:00:00\",\n  \"reason\": \"Contrôle (date changée)\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

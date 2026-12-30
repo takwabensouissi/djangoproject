@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block Title %}Modifier le rendez-vous{% endblock %}
+{% block Content %}
+<h1>Modifier le rendez-vous</h1>
+<form method="post" class="col-lg-6">
+  {% csrf_token %}
+  {% include "form_fields.html" %}
+  <button type="submit" class="btn btn-primary">Enregistrer</button>
+</form>
+{% endblock %}

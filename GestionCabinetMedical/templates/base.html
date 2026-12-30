@@ -1,0 +1,23 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block Title %}Cabinet médical{% endblock %}</title>
+  <link rel="icon" href="{% static 'img/logo.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  {% block Header %}{% include "header.html" %}{% endblock %}
+
+  <main class="container py-4 flex-grow-1">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% block Content %}{% endblock %}
+  </main>
+
+  {% block Footer %}{% include "footer.html" %}{% endblock %}
+  <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
